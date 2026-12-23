@@ -1,0 +1,760 @@
+<!-- ... existing code ... -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Little Garden of 23 December — For Sara</title>
+  <meta name="description" content="A little universe, carefully made for Sara Anjeli P. Firmansyah — 23 December." />
+  <meta name="theme-color" content="#152E44" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Little Garden of 23 December" />
+  <meta property="og:description" content="A little universe, carefully made for Sara Anjeli P. Firmansyah." />
+  <!-- Self-contained inline SVG Favicon (zero external asset requests) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23244E73'/%3E%3Ccircle cx='32' cy='20' r='9' fill='%23DB9298'/%3E%3Ccircle cx='20' cy='29' r='9' fill='%23DB9298'/%3E%3Ccircle cx='44' cy='29' r='9' fill='%23DB9298'/%3E%3Ccircle cx='24' cy='41' r='9' fill='%23DB9298'/%3E%3Ccircle cx='40' cy='41' r='9' fill='%23DB9298'/%3E%3Ccircle cx='32' cy='31' r='7' fill='%23F1D89B'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23244E73'/%3E%3Ccircle cx='90' cy='58' r='24' fill='%23DB9298'/%3E%3Ccircle cx='58' cy='82' r='24' fill='%23DB9298'/%3E%3Ccircle cx='122' cy='82' r='24' fill='%23DB9298'/%3E%3Ccircle cx='70' cy='118' r='24' fill='%23DB9298'/%3E%3Ccircle cx='110' cy='118' r='24' fill='%23DB9298'/%3E%3Ccircle cx='90' cy='89' r='19' fill='%23F1D89B'/%3E%3C/svg%3E" />
+  <!-- Editorial Fonts (progressive enhancement; instant system fallback if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+<!-- ... existing code ... -->
+    /* Scene Stage Management */
+    .scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.85s var(--ease-soft), visibility 0.85s var(--ease-soft), transform 0.85s var(--ease-soft);
+      z-index: 10;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+<!-- ... existing code ... -->
+    .hud-btn:hover { transform: translateY(-2px) scale(1.04); background: #fff; }
+    .hud-btn:active { transform: scale(0.95); }
+
+    /* Accessible keyboard focus states */
+    button:focus-visible,
+    [role="slider"]:focus-visible,
+    [role="button"]:focus-visible {
+      outline: 2.5px solid var(--sky-blue);
+      outline-offset: 3px;
+    }
+
+    /* Primary tactile buttons */
+<!-- ... existing code ... -->
+    /* Duplicate synchronized physical halves */
+    .ticket-half {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      filter: drop-shadow(0 24px 36px rgba(5, 16, 28, 0.55));
+      transition: transform 0.35s var(--ease-soft), opacity 0.5s ease;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      z-index: 2;
+      pointer-events: none;
+    }
+<!-- ... existing code ... -->
+    .ticket-stage.is-torn .tear-hit-zone,
+    .ticket-stage.is-torn .tear-progress-line {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #ticket-hint,
+    #btn-tear-fallback {
+      transition: opacity 0.38s ease, transform 0.28s var(--ease-bounce), box-shadow 0.28s ease;
+    }
+
+    /* =====================================================================
+       SCENE 02: THE MAKER'S SIGNATURE
+    ===================================================================== */
+<!-- ... existing code ... -->
+    /* Drifting Clouds */
+    .cloud-drift-1 { will-change: transform; animation: cloudFloat 48s linear infinite; }
+    .cloud-drift-2 { will-change: transform; animation: cloudFloat 62s linear infinite reverse; }
+    .cloud-drift-3 { will-change: transform; animation: cloudFloat 39s linear infinite; }
+<!-- ... existing code ... -->
+    /* Delicate Butterfly flight & wing flap */
+    .butterfly-path-1 {
+      position: absolute;
+      top: 28%;
+      left: 14%;
+      z-index: 18;
+      will-change: transform;
+      animation: butterflyGlide1 14s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .butterfly-path-2 {
+      position: absolute;
+      top: 42%;
+      right: 16%;
+      z-index: 18;
+      will-change: transform;
+      animation: butterflyGlide2 17s ease-in-out -3s infinite;
+      pointer-events: none;
+    }
+<!-- ... existing code ... -->
+    /* Final Garden Blooming Flowers */
+    .wish-flower-node {
+      position: absolute;
+      transform-origin: bottom center;
+      transform: translateX(-50%) scale(0) translateY(16px);
+      opacity: 0;
+      transition: transform 0.85s var(--ease-bounce), opacity 0.65s ease;
+      cursor: pointer;
+      pointer-events: auto;
+      z-index: 22;
+      will-change: transform, opacity;
+    }
+    .wish-flower-node.bloomed {
+      transform: translateX(-50%) scale(1) translateY(0);
+      opacity: 1;
+    }
+    .wish-flower-node:hover {
+      transform: translateX(-50%) scale(1.22) translateY(-4px);
+      z-index: 30;
+    }
+<!-- ... existing code ... -->
+    #scene-finale.active .finale-card {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Allow smooth vertical scrolling in Final Garden on shorter phone heights */
+    @media (max-height: 760px) {
+      #scene-finale.garden-scene {
+        overflow-y: auto;
+        justify-content: flex-start;
+      }
+      #scene-finale .finale-card {
+        margin-bottom: 130px;
+      }
+    }
+
+    /* =====================================================================
+       STANDALONE PRODUCTION UTILITY CSS
+       Replaces Tailwind Play CDN completely — zero external runtime JS,
+       zero console warnings, instant load, and 100% offline-capable.
+    ===================================================================== */
+    .block { display: block; }
+    .hidden { display: none; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .grid { display: grid; }
+    .shrink-0 { flex-shrink: 0; }
+
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { inset: 0; }
+    .top-2 { top: 0.5rem; }
+    .left-2 { left: 0.5rem; }
+    .bottom-2 { bottom: 0.5rem; }
+    .right-2 { right: 0.5rem; }
+    .top-3 { top: 0.75rem; }
+    .left-3 { left: 0.75rem; }
+    .bottom-3 { bottom: 0.75rem; }
+    .right-3 { right: 0.75rem; }
+    .top-4 { top: 1rem; }
+    .right-4 { right: 1rem; }
+    .top-14 { top: 3.5rem; }
+    .right-6 { right: 1.5rem; }
+    .-top-2\.5 { top: -0.625rem; }
+    .left-1\/2 { left: 50%; }
+    .bottom-\[5\%\] { bottom: 5%; }
+    .right-\[2\%\] { right: 2%; }
+
+    .z-10 { z-index: 10; }
+    .z-20 { z-index: 20; }
+    .z-24 { z-index: 24; }
+
+    .overflow-visible { overflow: visible; }
+    .overflow-y-auto { overflow-y: auto; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+    .outline-none { outline: 2px solid transparent; outline-offset: 2px; }
+
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .w-1\.5 { width: 0.375rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .w-2 { width: 0.5rem; }
+    .h-2 { height: 0.5rem; }
+    .w-8 { width: 2rem; }
+    .h-\[1\.5px\] { height: 1.5px; }
+    .w-9 { width: 2.25rem; }
+    .h-9 { height: 2.25rem; }
+    .w-10 { width: 2.5rem; }
+    .h-10 { height: 2.5rem; }
+    .w-14 { width: 3.5rem; }
+    .h-14 { height: 3.5rem; }
+    .h-4 { height: 1rem; }
+    .w-24 { width: 6rem; }
+    .h-24 { height: 6rem; }
+    .h-20 { height: 5rem; }
+    .h-22 { height: 5.5rem; }
+    .w-28 { width: 7rem; }
+    .w-40 { width: 10rem; }
+    .h-40 { height: 10rem; }
+    .w-\[82\%\] { width: 82%; }
+    .h-\[82\%\] { height: 82%; }
+    .h-\[55\%\] { height: 55%; }
+    .w-\[125px\] { width: 125px; }
+    .w-\[210px\] { width: 210px; }
+    .w-\[220px\] { width: 220px; }
+    .h-\[54px\] { height: 54px; }
+    .aspect-\[280\/410\] { aspect-ratio: 280 / 410; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-h-\[88svh\] { max-height: 88svh; }
+
+    .p-0 { padding: 0; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .px-7 { padding-left: 1.75rem; padding-right: 1.75rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .pr-8 { padding-right: 2rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-5 { padding-top: 1.25rem; }
+    .pt-6 { padding-top: 1.5rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-1 { margin-top: 0.25rem; margin-bottom: 0.25rem; }
+    .my-2 { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-5 { margin-top: 1.25rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .mt-7 { margin-top: 1.75rem; }
+    .-mt-1 { margin-top: -0.25rem; }
+    .mb-0\.5 { margin-bottom: 0.125rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-7 { margin-bottom: 1.75rem; }
+
+    .gap-0\.5 { gap: 0.125rem; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .uppercase { text-transform: uppercase; }
+    .italic { font-style: italic; }
+    .underline { text-decoration-line: underline; }
+    .underline-offset-4 { text-underline-offset: 4px; }
+
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+
+    .text-\[6px\] { font-size: 6px; }
+    .text-\[7\.5px\] { font-size: 7.5px; }
+    .text-\[8px\] { font-size: 8px; }
+    .text-\[9px\] { font-size: 9px; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-\[15px\] { font-size: 15px; }
+    .text-\[17px\] { font-size: 17px; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+
+    .leading-none { line-height: 1; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .leading-\[1\.12\] { line-height: 1.12; }
+    .leading-\[1\.82\] { line-height: 1.82; }
+
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-\[0\.14em\] { letter-spacing: 0.14em; }
+    .tracking-\[0\.18em\] { letter-spacing: 0.18em; }
+    .tracking-\[0\.2em\] { letter-spacing: 0.2em; }
+    .tracking-\[0\.22em\] { letter-spacing: 0.22em; }
+    .tracking-\[0\.26em\] { letter-spacing: 0.26em; }
+
+    .bg-transparent { background-color: transparent; }
+    .bg-\[\#244E73\]\/10 { background-color: rgba(36, 78, 115, 0.1); }
+    .bg-\[\#9DB49B\]\/22 { background-color: rgba(157, 180, 155, 0.22); }
+    .bg-\[\#9DB49B\]\/30 { background-color: rgba(157, 180, 155, 0.3); }
+    .bg-\[\#A9B5D1\]\/26 { background-color: rgba(169, 181, 209, 0.26); }
+    .bg-\[\#D8E9F0\]\/55 { background-color: rgba(216, 233, 240, 0.55); }
+    .bg-\[\#DB9298\] { background-color: #DB9298; }
+    .bg-\[\#DB9298\]\/15 { background-color: rgba(219, 146, 152, 0.15); }
+    .bg-\[\#EFC4A9\]\/28 { background-color: rgba(239, 196, 169, 0.28); }
+    .bg-\[\#F1D89B\]\/45 { background-color: rgba(241, 216, 155, 0.45); }
+    .bg-\[\#F1D89B\]\/55 { background-color: rgba(241, 216, 155, 0.55); }
+    .bg-\[\#F1D89B\]\/75 { background-color: rgba(241, 216, 155, 0.75); }
+    .bg-\[\#f5e6ca\] { background-color: #f5e6ca; }
+    .bg-\[\#F9EEDB\] { background-color: #F9EEDB; }
+    .bg-\[\#F9EEDB\]\/75 { background-color: rgba(249, 238, 219, 0.75); }
+    .bg-\[\#FFFDF8\] { background-color: #FFFDF8; }
+    .bg-\[\#fffaf0\] { background-color: #fffaf0; }
+    .hover\:bg-white:hover { background-color: #ffffff; }
+    .bg-gradient-to-r.from-\[\#FFF9EF\].via-\[\#fef2da\].to-\[\#FFF9EF\] {
+      background-image: linear-gradient(to right, #FFF9EF, #fef2da, #FFF9EF);
+    }
+
+    .text-\[\#244E73\] { color: #244E73; }
+    .text-\[\#244E73\]\/75 { color: rgba(36, 78, 115, 0.75); }
+    .hover\:text-\[\#244E73\]:hover { color: #244E73; }
+    .text-\[\#28364A\] { color: #28364A; }
+    .text-\[\#4F6076\] { color: #4F6076; }
+    .text-\[\#4b6a4d\] { color: #4b6a4d; }
+    .text-\[\#6C8A6D\] { color: #6C8A6D; }
+    .text-\[\#6b5323\] { color: #6b5323; }
+    .text-\[\#BC6D76\] { color: #BC6D76; }
+    .text-\[\#D8E9F0\]\/80 { color: rgba(216, 233, 240, 0.8); }
+    .text-\[\#FFF9EF\]\/92 { color: rgba(255, 249, 239, 0.92); }
+
+    .border { border-width: 1px; border-style: solid; border-color: rgba(40, 54, 74, 0.14); }
+    .border-0 { border-width: 0; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-l-4 { border-left-width: 4px; border-left-style: solid; }
+    .border-\[\#244E73\]\/16 { border-color: rgba(36, 78, 115, 0.16); }
+    .border-\[\#244E73\]\/18 { border-color: rgba(36, 78, 115, 0.18); }
+    .border-\[\#244E73\]\/25 { border-color: rgba(36, 78, 115, 0.25); }
+    .border-\[\#83AED0\]\/35 { border-color: rgba(131, 174, 208, 0.35); }
+    .border-\[\#9DB49B\]\/45 { border-color: rgba(157, 180, 155, 0.45); }
+    .border-\[\#A9B5D1\]\/50 { border-color: rgba(169, 181, 209, 0.5); }
+    .border-\[\#BC6D76\]\/60 { border-color: rgba(188, 109, 118, 0.6); }
+    .border-\[\#DB9298\] { border-color: #DB9298; }
+    .border-\[\#DB9298\]\/45 { border-color: rgba(219, 146, 152, 0.45); }
+    .border-\[\#EFC4A9\]\/55 { border-color: rgba(239, 196, 169, 0.55); }
+    .border-\[\#EFC4A9\]\/65 { border-color: rgba(239, 196, 169, 0.65); }
+    .border-\[\#F1D89B\] { border-color: #F1D89B; }
+    .border-\[\#F1D89B\]\/80 { border-color: rgba(241, 216, 155, 0.8); }
+    .border-\[\#b99b72\] { border-color: #b99b72; }
+    .border-\[\#d2b874\]\/40 { border-color: rgba(210, 184, 116, 0.4); }
+    .border-\[\#d9c5a6\]\/55 { border-color: rgba(217, 197, 166, 0.55); }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-sm { border-radius: 0.125rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(40, 54, 74, 0.06); }
+    .shadow-none { box-shadow: none; }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(21, 46, 68, 0.2), 0 8px 10px -6px rgba(21, 46, 68, 0.12); }
+
+    .opacity-0 { opacity: 0; }
+    .opacity-50 { opacity: 0.5; }
+    .opacity-55 { opacity: 0.55; }
+    .opacity-60 { opacity: 0.6; }
+    .opacity-80 { opacity: 0.8; }
+
+    /* Composable transform variables (matches Tailwind v3 behavior) */
+    .-translate-x-1\/2,
+    .translate-y-6,
+    .rotate-\[-1\.5deg\],
+    .rotate-\[-0\.6deg\],
+    .rotate-\[-0\.4deg\],
+    .rotate-\[0\.5deg\],
+    .rotate-\[8deg\],
+    .rotate-180,
+    .group-hover\:scale-105 {
+      --tw-tx: 0px;
+      --tw-ty: 0px;
+      --tw-rot: 0deg;
+      --tw-scale: 1;
+      transform: translate3d(var(--tw-tx), var(--tw-ty), 0) rotate(var(--tw-rot)) scale(var(--tw-scale));
+    }
+    .-translate-x-1\/2 { --tw-tx: -50%; }
+    .translate-y-6 { --tw-ty: 1.5rem; }
+    .rotate-\[-1\.5deg\] { --tw-rot: -1.5deg; }
+    .rotate-\[-0\.6deg\] { --tw-rot: -0.6deg; }
+    .rotate-\[-0\.4deg\] { --tw-rot: -0.4deg; }
+    .rotate-\[0\.5deg\] { --tw-rot: 0.5deg; }
+    .rotate-\[8deg\] { --tw-rot: 8deg; }
+    .rotate-180 { --tw-rot: 180deg; }
+    .group:hover .group-hover\:scale-105 { --tw-scale: 1.05; }
+
+    .transition {
+      transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 180ms;
+    }
+    .transition-all {
+      transition-property: all;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 180ms;
+    }
+    .transition-opacity {
+      transition-property: opacity;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 180ms;
+    }
+    .transition-transform {
+      transition-property: transform;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 180ms;
+    }
+    .duration-300 { transition-duration: 300ms; }
+    .duration-700 { transition-duration: 700ms; }
+    .duration-1000 { transition-duration: 1000ms; }
+
+    @media (min-width: 640px) {
+      .sm\:block { display: block; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-start { align-items: flex-start; }
+      .sm\:text-left { text-align: left; }
+      .sm\:w-auto { width: auto; }
+      .sm\:w-12 { width: 3rem; }
+      .sm\:h-12 { height: 3rem; }
+      .sm\:w-28 { width: 7rem; }
+      .sm\:h-28 { height: 7rem; }
+      .sm\:w-48 { width: 12rem; }
+      .sm\:h-48 { height: 12rem; }
+      .sm\:w-\[175px\] { width: 175px; }
+      .sm\:w-\[250px\] { width: 250px; }
+      .sm\:right-\[7\%\] { right: 7%; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-10 { padding: 2.5rem; }
+      .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .sm\:pr-0 { padding-right: 0; }
+      .sm\:mt-3 { margin-top: 0.75rem; }
+      .sm\:mt-3\.5 { margin-top: 0.875rem; }
+      .sm\:text-\[9px\] { font-size: 9px; }
+      .sm\:text-\[9\.5px\] { font-size: 9.5px; }
+      .sm\:text-\[11px\] { font-size: 11px; }
+      .sm\:text-\[15px\] { font-size: 15px; }
+      .sm\:text-\[16px\] { font-size: 16px; }
+      .sm\:text-\[26px\] { font-size: 26px; }
+      .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+      .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    }
+
+    /* Respect Reduced Motion */
+<!-- ... existing code ... -->
+  <!-- =================================================================
+       MODAL 1 — FEATURE ONE: A LITTLE BUNNY (SCRAPBOOK)
+  ================================================================== -->
+  <div id="modal-bunny" class="feature-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="bunny-title">
+<!-- ... existing code ... -->
+  <!-- =================================================================
+       MODAL 2 — FEATURE TWO: A LETTER FOR YOU
+  ================================================================== -->
+  <div id="modal-letter" class="feature-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="letter-eyebrow">
+<!-- ... existing code ... -->
+  <!-- =================================================================
+       MODAL 3 — FEATURE THREE: TWELVE LITTLE WISHES (DONUT BOX)
+  ================================================================== -->
+  <div id="modal-donuts" class="feature-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="donuts-title">
+<!-- ... existing code ... -->
+  <!-- =================================================================
+       MODAL 4 — INDIVIDUAL DONUT WISH POPUP
+  ================================================================== -->
+  <div id="modal-wish" class="feature-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="wish-modal-title">
+<!-- ... existing code ... -->
+      const canvas = $("fx-canvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+      let ambientDots = [];
+      let rafId = null;
+      let lastTime = 0;
+      let lastCanvasW = 0;
+      let lastCanvasH = 0;
+
+      function resizeCanvas() {
+        if (!ctx) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        // Preserve ambient dots smoothly on minor mobile URL-bar height shifts
+        if (Math.abs(w - lastCanvasW) > 40 || ambientDots.length === 0) {
+          initAmbientDots();
+        }
+        lastCanvasW = w;
+        lastCanvasH = h;
+      }
+
+      function startParticleLoop() {
+        if (rafId !== null || !ctx || document.hidden) return;
+        lastTime = 0;
+        rafId = requestAnimationFrame(stepParticles);
+      }
+
+      function stopParticleLoop() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          stopParticleLoop();
+        } else {
+          startParticleLoop();
+        }
+      });
+<!-- ... existing code ... -->
+      function stepParticles(timestamp) {
+        if (document.hidden || !ctx) {
+          rafId = null;
+          return;
+        }
+        const dt = lastTime ? Math.min((timestamp - lastTime) / 16.667, 2.5) : 1;
+        lastTime = timestamp;
+<!-- ... existing code ... -->
+      // Bespoke Indonesian SMP Student Character holding Gift Box (Semi-realistic storybook vector)
+      function buildCharacterSVG(withGift = true) {
+        const uid = withGift ? "m" : "f";
+        const charLabel = withGift
+          ? "Ilustrasi siswi SMP mengenakan hijab putih dan seragam putih biru membawa kotak hadiah"
+          : "Ilustrasi siswi SMP mengenakan hijab putih dan seragam putih biru sedang melambai";
+        return `
+          <svg viewBox="0 0 280 410" class="w-full h-full overflow-visible" fill="none" aria-label="${charLabel}">
+            <defs>
+              <linearGradient id="hijabGrad-${uid}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="55%" stop-color="#F1F5F8"/>
+                <stop offset="100%" stop-color="#D7E1EA"/>
+              </linearGradient>
+              <linearGradient id="skirtGrad-${uid}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2A5880"/>
+                <stop offset="100%" stop-color="#193A57"/>
+              </linearGradient>
+              <linearGradient id="skinGrad-${uid}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F7DCC3"/>
+                <stop offset="100%" stop-color="#EBC3A3"/>
+              </linearGradient>
+              <linearGradient id="giftBoxFront-${uid}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFF9EF"/>
+                <stop offset="100%" stop-color="#EEDCC1"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Soft Ground Shadow -->
+            <ellipse cx="140" cy="392" rx="68" ry="12" fill="#28364A" opacity="0.24"/>
+
+            <!-- Shoes & White Socks -->
+            <rect x="112" y="348" width="17" height="30" rx="5" fill="#F5F7FA"/>
+            <rect x="151" y="348" width="17" height="30" rx="5" fill="#F5F7FA"/>
+            <path d="M106 376 Q106 368 122 368 Q133 368 133 380 Q133 388 118 388 Q106 388 106 376 Z" fill="#28364A"/>
+            <path d="M147 380 Q147 368 158 368 Q174 368 174 376 Q174 388 162 388 Q147 388 147 380 Z" fill="#28364A"/>
+            <!-- Shoe shine -->
+            <ellipse cx="116" cy="375" rx="5" ry="2" fill="#5A6C82" opacity="0.5"/>
+            <ellipse cx="164" cy="375" rx="5" ry="2" fill="#5A6C82" opacity="0.5"/>
+
+            <!-- SMP Deep Botanical Blue Pleated Skirt -->
+            <path d="M98 228 L182 228 L202 355 Q140 364 78 355 Z" fill="url(#skirtGrad-${uid})"/>
+            <!-- Skirt Pleat Folds -->
+            <g stroke="#142F47" stroke-width="2" opacity="0.45">
+              <line x1="115" y1="230" x2="102" y2="354"/>
+              <line x1="130" y1="230" x2="126" y2="358"/>
+              <line x1="145" y1="230" x2="146" y2="359"/>
+              <line x1="160" y1="230" x2="167" y2="357"/>
+              <line x1="173" y1="230" x2="186" y2="354"/>
+            </g>
+            <!-- Soft skirt highlight folds -->
+            <g stroke="#5080A8" stroke-width="2.5" opacity="0.24">
+              <line x1="122" y1="234" x2="112" y2="348"/>
+              <line x1="152" y1="234" x2="156" y2="352"/>
+            </g>
+
+            <!-- White School Shirt Body & Sleeves -->
+            <path d="M92 162 L188 162 L195 236 Q140 245 85 236 Z" fill="#F8FAFC" stroke="#CFDCE8" stroke-width="1.4"/>
+            <!-- Subtle belt -->
+            <rect x="96" y="226" width="88" height="7" rx="3" fill="#28364A"/>
+            <rect x="134" y="225" width="12" height="9" rx="2" fill="#D5B97A"/>
+
+            <!-- Sleeves reaching around front -->
+            <path d="M93 166 Q66 198 76 232 Q86 244 114 240 L114 222 Q98 220 96 202 Z" fill="#F2F6FA" stroke="#C9D7E3" stroke-width="1.4"/>
+            <path d="M187 166 Q214 198 204 232 Q194 244 166 240 L166 222 Q182 220 184 202 Z" fill="#F2F6FA" stroke="#C9D7E3" stroke-width="1.4"/>
+
+            <!-- Clean Neat White Hijab (Back drape & front rounded cape) -->
+            <path d="M140 42 C96 42, 74 78, 72 132 C68 182, 56 208, 66 224 C92 238, 122 218, 140 220 C158 218, 188 238, 214 224 C224 208, 212 182, 208 132 C206 78, 184 42, 140 42 Z" fill="url(#hijabGrad-${uid})" stroke="#C6D5E2" stroke-width="1.5"/>
+
+            <!-- OSIS Pocket Emblem hint -->
+            <rect x="158" y="186" width="15" height="16" rx="2" fill="#EDF2F7" stroke="#244E73" stroke-width="1" opacity="0.72"/>
+            <circle cx="165.5" cy="194" r="3" fill="#F1D89B" opacity="0.85"/>
+
+            <!-- Hijab Shadow Folds on Chest -->
+            <path d="M90 156 Q116 198 140 198 Q164 198 190 156" stroke="#CAD6E2" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M100 186 Q128 212 142 204" stroke="#B9C9D8" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.75"/>
+            <path d="M180 186 Q152 212 138 204" stroke="#B9C9D8" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.75"/>
+
+            <!-- Inner Dark Blue Ciput Peek -->
+            <path d="M106 86 Q140 66 174 86 Q140 76 106 86 Z" fill="#244E73" opacity="0.75"/>
+
+            <!-- Friendly Storybook Face -->
+            <path d="M105 95 C105 70, 175 70, 175 95 C175 128, 160 152, 140 152 C120 152, 105 128, 105 95 Z" fill="url(#skinGrad-${uid})"/>
+            <!-- Soft warm cheeks -->
+            <ellipse cx="118" cy="124" rx="8" ry="4.5" fill="#DB9298" opacity="0.4"/>
+            <ellipse cx="162" cy="124" rx="8" ry="4.5" fill="#DB9298" opacity="0.4"/>
+            <!-- Kind Eyes & Soft Smile -->
+            <path d="M119 108 Q126 104 132 108" stroke="#28364A" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M148 108 Q154 104 161 108" stroke="#28364A" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="125" cy="113" r="3.4" fill="#28364A"/>
+            <circle cx="155" cy="113" r="3.4" fill="#28364A"/>
+            <circle cx="126.2" cy="111.7" r="1.2" fill="#FFF"/>
+            <circle cx="156.2" cy="111.7" r="1.2" fill="#FFF"/>
+            <path d="M133 130 Q140 137 147 130" stroke="#A66564" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+
+            <!-- Crisp White Hijab Chin Fold Framing Face -->
+            <path d="M102 96 C100 138, 120 158, 140 158 C160 158, 180 138, 178 96 C174 134, 158 150, 140 150 C122 150, 106 134, 102 96 Z" fill="#FFFFFF" opacity="0.9"/>
+
+            ${withGift ? `
+              <!-- Textured Gift Box Held Gently in Hands -->
+              <g id="char-held-gift">
+                <rect x="88" y="218" width="104" height="68" rx="7" fill="url(#giftBoxFront-${uid})" stroke="#CEB290" stroke-width="1.6"/>
+<!-- ... existing code ... -->
+      window.addEventListener("pointermove", (e) => {
+        if (state.currentScene !== "garden" && state.currentScene !== "finale") return;
+        const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+        const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+        applyGardenParallax(nx, ny);
+      }, { passive: true });
+
+      // Optional subtle mobile tilt parallax (safe & ignored if unavailable)
+      if ("DeviceOrientationEvent" in window && typeof DeviceOrientationEvent.requestPermission !== "function") {
+        window.addEventListener("deviceorientation", (e) => {
+          if (state.currentScene !== "garden" && state.currentScene !== "finale") return;
+          if (typeof e.gamma !== "number" || typeof e.beta !== "number") return;
+          const nx = Math.max(-1, Math.min(1, e.gamma / 28));
+          const ny = Math.max(-1, Math.min(1, (e.beta - 45) / 32));
+          applyGardenParallax(nx, ny);
+        }, { passive: true });
+      }
+<!-- ... existing code ... -->
+      let lastFocusedEl = null;
+
+      function openModal(id) {
+        const modal = $(id);
+        if (!modal) return;
+        lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        state.activeModal = id;
+        playChime(523.25, 0.32, 0.045, "sine");
+
+        if (id === "modal-bunny") {
+          state.visitedBunny = true;
+          $("badge-bunny").classList.remove("hidden");
+        }
+        if (id === "modal-letter") {
+          state.visitedLetter = true;
+          $("badge-letter").classList.remove("hidden");
+          const sig = $("letter-sig-path");
+          sig.classList.remove("animate-draw");
+          void sig.offsetWidth;
+          sig.classList.add("animate-draw");
+        }
+      }
+
+      function closeModal(id) {
+        const modal = $(id);
+        if (!modal) return;
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        if (state.activeModal === id) state.activeModal = null;
+
+        // Trigger 12-donut celebration banner right after closing 12th wish popup
+        if (id === "modal-wish" && state.discoveredWishes.size === 12 && !state.celebratedAllWishes) {
+          triggerAllWishesCelebration();
+        }
+        if (!state.activeModal && lastFocusedEl) {
+          try { lastFocusedEl.focus({ preventScroll: true }); } catch {}
+          lastFocusedEl = null;
+        }
+      }
+<!-- ... existing code ... -->
+        $("modal-wish").classList.add("open");
+        $("modal-wish").setAttribute("aria-hidden", "false");
+      }
+<!-- ... existing code ... -->
+        const spots = [
+          { left: "7%", bottom: "11%", c: "#DB9298", s: 34 },
+          { left: "15%", bottom: "16%", c: "#F1D89B", s: 30 },
+          { left: "23%", bottom: "9%", c: "#A9B5D1", s: 36 },
+          { left: "31%", bottom: "14%", c: "#EFC4A9", s: 28 },
+          { left: "39%", bottom: "7%", c: "#FFF9EF", s: 32 },
+          { left: "47%", bottom: "11%", c: "#DB9298", s: 29 },
+          { left: "55%", bottom: "8%", c: "#F1D89B", s: 33 },
+          { left: "63%", bottom: "15%", c: "#A9B5D1", s: 30 },
+          { left: "71%", bottom: "9%", c: "#EFC4A9", s: 35 },
+          { left: "79%", bottom: "17%", c: "#FFF9EF", s: 28 },
+          { left: "86%", bottom: "10%", c: "#DB9298", s: 32 },
+          { left: "92%", bottom: "16%", c: "#F1D89B", s: 30 }
+        ];
+<!-- ... existing code ... -->
+          // Start lightweight Canvas particle engine
+          resizeCanvas();
+          window.addEventListener("resize", resizeCanvas, { passive: true });
+          startParticleLoop();
+        } catch (err) {
+          console.error("Initialization issue:", err);
+        }
+      }
+<!-- ... existing code ... -->
