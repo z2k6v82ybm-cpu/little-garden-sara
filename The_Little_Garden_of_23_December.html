@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Little Garden of 23 December</title>
+    
+    <!-- Production Meta Tags & Open Graph -->
+    <meta name="description" content="A little universe, carefully made for Sara Anjeli P. Firmansyah.">
+    <meta name="author" content="Affan Setiawan Thaib">
+    <meta name="theme-color" content="#244E73">
+    
+    <meta property="og:title" content="The Little Garden of 23 December">
+    <meta property="og:description" content="A little universe, carefully made for Sara Anjeli P. Firmansyah.">
+    <meta property="og:type" content="website">
+    
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23F1D89B%22/><text y=%22.9em%22 font-size=%2275%22>✨</text></svg>">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        botanical: '#244E73',
+                        sky: '#83AED0',
+                        mist: '#D8E9F0',
+                        ivory: '#FFF9EF',
+                        sage: '#9DB49B',
+                        butter: '#F1D89B',
+                        rose: '#DB9298',
+                        periwinkle: '#A9B5D1',
+                        ink: '#28364A',
+                        peach: '#EFC4A9'
+                    },
+                    fontFamily: {
+                        'fraunces': ['Fraunces', 'serif'],
+                        'sans': ['Plus Jakarta Sans', 'sans-serif'],
+                        'handwriting': ['Caveat', 'cursive']
+                    },
+                    boxShadow: {
+                        'paper': '0 10px 25px -5px rgba(36, 78, 115, 0.2), 0 8px 10px -6px rgba(36, 78, 115, 0.1)',
+                        'soft': '0 20px 40px -10px rgba(0,0,0,0.1)',
+                        'glow': '0 0 20px rgba(241, 216, 155, 0.5)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles & Utilities */
+        body { margin: 0; overflow: hidden; background-color: #244E73; color: #28364A; -webkit-tap-highlight-color: transparent; }
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Texture Overlays */
+        .paper-texture {
+            background-color: #FFF9EF;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+        
+        /* Ticket Edges */
+        .ticket-edge-left {
+            background-image: radial-gradient(circle at 0 50%, transparent 6px, #FFF9EF 7px);
+            background-size: 100% 20px;
+        }
+        .ticket-edge-right {
+            background-image: radial-gradient(circle at 100% 50%, transparent 6px, #FFF9EF 7px);
+            background-size: 100% 20px;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        
+        @keyframes walk-approach {
+            0% { transform: scale(0.3) translateY(50px); filter: blur(5px); opacity: 0; }
+            30% { opacity: 1; }
+            100% { transform: scale(1) translateY(0); filter: blur(0px); opacity: 1; }
+        }
+        .animate-walk { animation: walk-approach 5s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+
+        @keyframes bobble {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg) translateY(-2px); }
+        }
+        .animate-bobble { animation: bobble 2s ease-in-out infinite; }
+
+        @keyframes handwriting {
+            to { stroke-dashoffset: 0; }
+        }
+        .path-draw {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: handwriting 3s ease-out forwards;
+        }
+
+        @keyframes bloom {
+            0% { transform: scale(0) rotate(-15deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        .bloom-anim { animation: bloom 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+        /* Tear Animation Classes */
+        .ticket-tear-left { transform: translateX(-150%) rotate(-15deg) translateY(50px); opacity: 0; transition: all 1s cubic-bezier(0.4, 0, 0.2, 1); }
+        .ticket-tear-right { transform: translateX(150%) rotate(15deg) translateY(50px); opacity: 0; transition: all 1s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        /* Modals setup */
+        .modal-glass {
+            background: rgba(36, 78, 115, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        /* SVG helpers */
+        .svg-shadow { filter: drop-shadow(0px 10px 8px rgba(0,0,0,0.15)); }
+        
+        /* 2.5D layering for garden */
+        .layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-rose selection:text-ivory">
+
+    <!-- Noscript Fallback -->
+    <noscript>
+        <div style="position: fixed; inset: 0; background-color: #244E73; color: #FFF9EF; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 99999; font-family: 'Plus Jakarta Sans', sans-serif; text-align: center; padding: 20px;">
+            <h2 style="font-size: 1.5rem; margin-bottom: 10px;">JavaScript Diperlukan</h2>
+            <p style="font-size: 0.9rem; opacity: 0.8; max-width: 400px;">Dunia kecil ini dibangun dengan animasi dan interaksi interaktif. Harap aktifkan JavaScript di browser Anda untuk membuka pengalaman ini.</p>
+        </div>
+    </noscript>
+
+    <!-- MAIN APP CONTAINER -->
+    <div id="app" class="relative w-full h-[100svh] overflow-hidden">
+        
+        <!-- SCENE 01: THE INVITATION TICKET -->
+        <section id="scene-01" class="absolute inset-0 z-50 flex items-center justify-center bg-botanical transition-opacity duration-1000">
+            <!-- Ambient Particles -->
+            <div class="absolute inset-0 opacity-30 pointer-events-none" id="dust-particles"></div>
+            
+            <div class="relative w-full max-w-sm px-6" id="ticket-container">
+                <div class="relative w-full aspect-[2/1.2] flex shadow-2xl rounded-lg group" style="touch-action: none;">
+                    
+                    <!-- Left Half -->
+                    <div id="ticket-left" class="w-1/2 h-full paper-texture ticket-edge-left relative overflow-hidden transition-transform duration-700 ease-out origin-right rounded-l-lg border-y border-l border-white/20">
+                        <div class="absolute inset-0 p-4 flex flex-col justify-between">
+                            <div>
+                                <p class="font-sans text-[0.6rem] tracking-widest text-ink/60 font-semibold">SPECIAL EDITION</p>
+                                <div class="w-8 h-[1px] bg-rose/50 mt-2"></div>
+                            </div>
+                            <div>
+                                <h1 class="font-fraunces text-2xl leading-none text-botanical italic">23<br>DEC</h1>
+                            </div>
+                        </div>
+                        <!-- Holographic shine -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/40 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none transform -skew-x-12 translate-x-[-100%] group-hover:translate-x-[200%]"></div>
+                    </div>
+
+                    <!-- Perforation Line & Drag Handle -->
+                    <div id="perforation-line" class="absolute left-1/2 top-0 bottom-0 w-8 -translate-x-1/2 cursor-grab flex items-center justify-center z-10">
+                        <div class="h-full w-[2px] border-l-2 border-dashed border-ink/20 relative">
+                            <!-- Drag Indicator -->
+                            <div id="drag-knob" class="absolute top-2 left-1/2 -translate-x-1/2 w-6 h-6 bg-rose text-white rounded-full flex items-center justify-center shadow-lg transition-transform">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Half -->
+                    <div id="ticket-right" class="w-1/2 h-full paper-texture ticket-edge-right relative transition-transform duration-700 ease-out origin-left rounded-r-lg border-y border-r border-white/20 flex flex-col items-center justify-center text-center p-3">
+                        <p class="font-sans text-[0.55rem] tracking-[0.2em] text-ink/50 uppercase mb-1">This little universe is reserved for</p>
+                        <h2 class="font-fraunces text-lg text-botanical font-semibold leading-tight">Sara Anjeli<br>P. Firmansyah</h2>
+                        <div class="w-full flex justify-center mt-3 mb-2">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DB9298" stroke-width="1.5"><path d="M12 22C12 22 20 16 20 9C20 4.5 16 2 12 2C8 2 4 4.5 4 9C4 16 12 22 12 22Z"/><circle cx="12" cy="9" r="2"/></svg>
+                        </div>
+                        <p class="font-handwriting text-sm text-ink/80 leading-tight">One little day.<br>A thousand little reasons to celebrate.</p>
+                    </div>
+                </div>
+                
+                <p id="tear-instruction" class="text-mist/70 text-center font-sans text-xs mt-8 tracking-wide animate-pulse">Tarik garis perforasi ke bawah untuk membuka undanganmu</p>
+                <button id="btn-fallback-tear" class="mx-auto mt-4 block text-xs bg-white/10 hover:bg-white/20 text-white py-2 px-4 rounded-full font-sans transition-colors border border-white/20">Sobek Karcis (Alternatif)</button>
+            </div>
+        </section>
+
+        <!-- SCENE 02: THE MAKER'S SIGNATURE -->
+        <section id="scene-02" class="absolute inset-0 z-40 flex items-center justify-center bg-botanical opacity-0 pointer-events-none transition-opacity duration-1000">
+            <div class="max-w-xs w-full text-center relative">
+                <div class="bg-ivory paper-texture p-8 rounded-xl shadow-paper transform scale-95 opacity-0 transition-all duration-1000 ease-out" id="signature-card">
+                    <p class="font-sans text-xs text-ink/60 tracking-widest uppercase mb-4">Before this little story begins...</p>
+                    <p class="font-handwriting text-xl text-botanical mb-6">"Katanya tukang PHP, katanya banyak wacana. Kali ini, satu wacana akhirnya benar-benar jadi nyata."</p>
+                    <div class="h-[1px] w-12 bg-rose/30 mx-auto mb-4"></div>
+                    <p class="font-sans text-[0.65rem] text-ink/50 uppercase tracking-widest mb-1">Made especially for you.</p>
+                    <h3 class="font-fraunces text-lg text-ink">AFFAN SETIAWAN THAIB</h3>
+                    
+                    <button id="btn-enter-garden" class="mt-8 bg-botanical text-mist font-sans text-xs font-semibold tracking-wider py-3 px-6 rounded-full hover:bg-sky transition-colors w-full shadow-lg">
+                        LET'S OPEN YOUR LITTLE GARDEN
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCENE 03 & 04 & 05: GARDEN ENVIRONMENT -->
+        <section id="scene-garden" class="absolute inset-0 z-10 bg-mist opacity-0 pointer-events-none transition-opacity duration-1000 overflow-hidden">
+            <!-- Sky Gradient -->
+            <div class="absolute inset-0 bg-gradient-to-b from-sky via-mist to-mist"></div>
+            
+            <!-- Clouds (Parallax Layer 1) -->
+            <div class="layer opacity-50" id="para-clouds">
+                <svg width="100%" height="100%" preserveAspectRatio="none">
+                    <path d="M-50,150 Q100,100 200,150 T400,120 T600,150 T800,100 T1200,150" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" opacity="0.4" class="animate-float" style="animation-duration: 10s"/>
+                    <path d="M-100,200 Q150,180 300,220 T500,200 T800,230 T1100,190" fill="none" stroke="#fff" stroke-width="60" stroke-linecap="round" opacity="0.3" class="animate-float" style="animation-duration: 15s; animation-delay: -5s"/>
+                </svg>
+            </div>
+
+            <!-- Distant Trees (Parallax Layer 2) -->
+            <div class="layer bottom-0 h-1/2 flex items-end" id="para-bg-trees">
+                <svg viewBox="0 0 1000 300" width="100%" height="100%" preserveAspectRatio="none" fill="#9DB49B">
+                    <path d="M0,300 L0,150 Q50,100 100,160 T200,120 T300,180 T400,140 T500,200 T600,130 T750,190 T900,110 T1000,160 L1000,300 Z" opacity="0.6"/>
+                    <path d="M0,300 L0,200 Q80,160 150,220 T350,180 T550,230 T700,170 T900,240 T1000,190 L1000,300 Z" fill="#8CA68A"/>
+                </svg>
+            </div>
+
+            <!-- Ground & Path -->
+            <div class="absolute bottom-0 left-0 w-full h-[35%] bg-gradient-to-t from-sage/40 to-transparent"></div>
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[120%] h-[30%] bg-[#A9B5D1]/20 rounded-[100%] blur-md"></div>
+
+            <!-- Character & Gift Box Container -->
+            <div id="character-container" class="absolute bottom-[10%] left-1/2 -translate-x-1/2 flex flex-col items-center opacity-0">
+                
+                <!-- Dialog Bubble -->
+                <div id="dialog-bubble" class="mb-4 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-2xl shadow-sm border border-white opacity-0 transition-opacity duration-500 translate-y-2">
+                    <p id="dialog-text" class="font-sans text-xs text-botanical text-center">Hey, Sara. I brought something for you.</p>
+                </div>
+
+                <!-- The Character (SVG) -->
+                <div class="relative w-48 h-64 flex justify-center svg-shadow">
+                    <svg viewBox="0 0 200 300" width="100%" height="100%" class="animate-bobble">
+                        <!-- Shadow -->
+                        <ellipse cx="100" cy="290" rx="40" ry="10" fill="rgba(36,78,115,0.2)"/>
+                        <!-- Skirt (SMP Blue) -->
+                        <path d="M70,180 L130,180 L145,280 L55,280 Z" fill="#244E73"/>
+                        <!-- Torso (White Shirt) -->
+                        <path d="M75,110 L125,110 L135,190 L65,190 Z" fill="#FFF9EF"/>
+                        <!-- Hijab -->
+                        <path d="M100,40 C70,40 60,70 60,110 C60,140 80,160 100,160 C120,160 140,140 140,110 C140,70 130,40 100,40 Z" fill="#FFF9EF"/>
+                        <path d="M100,45 C80,45 75,65 75,90 C75,100 85,110 100,110 C115,110 125,100 125,90 C125,65 120,45 100,45 Z" fill="#EFC4A9"/>
+                        <!-- Arms holding box -->
+                        <path d="M65,120 Q50,150 75,170" fill="none" stroke="#FFF9EF" stroke-width="12" stroke-linecap="round"/>
+                        <path d="M135,120 Q150,150 125,170" fill="none" stroke="#FFF9EF" stroke-width="12" stroke-linecap="round"/>
+                    </svg>
+
+                    <!-- Interactive Gift Box -->
+                    <div id="the-gift" class="absolute bottom-20 cursor-pointer group z-20 transition-transform hover:scale-105">
+                        <svg viewBox="0 0 100 100" width="80" height="80" class="svg-shadow">
+                            <!-- Box Body -->
+                            <rect x="20" y="40" width="60" height="50" rx="3" fill="#F1D89B"/>
+                            <!-- Vertical Ribbon -->
+                            <rect x="42" y="40" width="16" height="50" fill="#DB9298"/>
+                            <!-- Lid -->
+                            <rect id="gift-lid" x="15" y="30" width="70" height="15" rx="2" fill="#F1D89B" class="origin-bottom-left transition-transform duration-700 ease-in-out"/>
+                            <!-- Lid Ribbon -->
+                            <rect id="gift-lid-ribbon" x="42" y="30" width="16" height="15" fill="#DB9298" class="origin-bottom-left transition-transform duration-700 ease-in-out"/>
+                            <!-- Bow -->
+                            <path id="gift-bow" d="M50,30 C30,10 10,25 35,30 C35,30 50,30 50,30 C50,30 65,30 65,30 C90,25 70,10 50,30 Z" fill="#DB9298" class="transition-transform duration-700"/>
+                            <!-- Tag -->
+                            <rect x="60" y="50" width="25" height="12" rx="1" fill="#FFF" transform="rotate(-15 60 50)"/>
+                            <text x="63" y="58" font-size="5" font-family="sans-serif" fill="#28364A" transform="rotate(-15 60 50)">FOR SARA</text>
+                        </svg>
+                        <!-- Glow effect -->
+                        <div id="gift-glow" class="absolute inset-0 bg-butter blur-xl opacity-0 rounded-full transition-opacity duration-1000 pointer-events-none"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unboxing Options (Hidden initially) -->
+            <div id="unboxing-menu" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[60%] w-full max-w-sm px-6 opacity-0 pointer-events-none transition-all duration-700 z-30 flex flex-col items-center">
+                <p class="font-sans text-xs text-botanical mb-6 bg-white/80 px-4 py-2 rounded-full shadow-sm">Three little things, each carrying a little story.</p>
+                
+                <div class="flex justify-center gap-4 w-full">
+                    <!-- Item 1: Bunny -->
+                    <button onclick="openModal('modal-bunny')" class="group relative flex flex-col items-center gap-2 hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-20 h-20 bg-ivory rounded-2xl shadow-paper flex items-center justify-center paper-texture border border-white/50 relative overflow-hidden">
+                            <div class="absolute inset-0 bg-mist/20 group-hover:bg-transparent transition-colors"></div>
+                            <svg viewBox="0 0 64 64" width="40" height="40">
+                                <path d="M22,35 C22,45 28,52 32,52 C36,52 42,45 42,35 C42,25 36,20 32,20 C28,20 22,25 22,35 Z" fill="#FFF"/>
+                                <path d="M25,25 Q15,5 20,5 Q25,5 28,22" fill="none" stroke="#FFF" stroke-width="6" stroke-linecap="round"/>
+                                <path d="M39,25 Q49,5 44,5 Q39,5 36,22" fill="none" stroke="#FFF" stroke-width="6" stroke-linecap="round"/>
+                                <circle cx="28" cy="32" r="2" fill="#28364A"/>
+                                <circle cx="36" cy="32" r="2" fill="#28364A"/>
+                                <path d="M31,35 Q32,37 33,35" fill="none" stroke="#DB9298" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="font-sans text-[0.65rem] font-semibold text-botanical uppercase tracking-wider bg-white/70 px-2 py-1 rounded-md">A Little Bunny</span>
+                    </button>
+
+                    <!-- Item 2: Letter -->
+                    <button onclick="openModal('modal-letter')" class="group relative flex flex-col items-center gap-2 hover:-translate-y-2 transition-transform duration-300 delay-100">
+                        <div class="w-20 h-20 bg-ivory rounded-2xl shadow-paper flex items-center justify-center paper-texture border border-white/50 relative overflow-hidden">
+                             <div class="absolute inset-0 bg-mist/20 group-hover:bg-transparent transition-colors"></div>
+                             <svg viewBox="0 0 64 64" width="40" height="40">
+                                 <rect x="12" y="16" width="40" height="32" rx="2" fill="#FFF9EF" stroke="#9DB49B" stroke-width="2"/>
+                                 <path d="M12,16 L32,32 L52,16" fill="none" stroke="#9DB49B" stroke-width="2" stroke-linejoin="round"/>
+                                 <circle cx="32" cy="32" r="4" fill="#DB9298"/>
+                             </svg>
+                        </div>
+                        <span class="font-sans text-[0.65rem] font-semibold text-botanical uppercase tracking-wider bg-white/70 px-2 py-1 rounded-md">A Letter</span>
+                    </button>
+
+                    <!-- Item 3: Donuts -->
+                    <button onclick="openModal('modal-donuts')" class="group relative flex flex-col items-center gap-2 hover:-translate-y-2 transition-transform duration-300 delay-200">
+                        <div class="w-20 h-20 bg-ivory rounded-2xl shadow-paper flex items-center justify-center paper-texture border border-white/50 relative overflow-hidden">
+                             <div class="absolute inset-0 bg-mist/20 group-hover:bg-transparent transition-colors"></div>
+                             <svg viewBox="0 0 64 64" width="45" height="45">
+                                 <!-- Box base -->
+                                 <path d="M10,25 L54,25 L50,45 L14,45 Z" fill="#F1D89B"/>
+                                 <path d="M10,25 L54,25 L60,15 L4,15 Z" fill="#EFC4A9"/>
+                                 <!-- Donuts abstract -->
+                                 <circle cx="22" cy="22" r="6" fill="#DB9298" stroke="#F1D89B" stroke-width="2"/>
+                                 <circle cx="42" cy="22" r="6" fill="#83AED0" stroke="#F1D89B" stroke-width="2"/>
+                                 <circle cx="32" cy="28" r="6" fill="#9DB49B" stroke="#F1D89B" stroke-width="2"/>
+                             </svg>
+                        </div>
+                        <span class="font-sans text-[0.65rem] font-semibold text-botanical uppercase tracking-wider bg-white/70 px-2 py-1 rounded-md">12 Wishes</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Foreground Leaves (Depth) -->
+            <div class="absolute bottom-[-10%] left-[-10%] w-64 h-64 bg-sage/60 rounded-full blur-[40px] pointer-events-none"></div>
+            <div class="absolute bottom-[-5%] right-[-5%] w-48 h-48 bg-botanical/30 rounded-full blur-[30px] pointer-events-none"></div>
+            
+            <!-- Finale Container (Hidden initially) -->
+            <div id="finale-container" class="absolute inset-0 z-10 pointer-events-none flex flex-col items-center justify-center opacity-0 transition-opacity duration-1000 bg-gradient-to-b from-transparent to-mist/90 backdrop-blur-sm">
+                <div class="absolute inset-0 pointer-events-none" id="finale-flowers"></div>
+                <div class="text-center px-6 relative z-20 mt-[-10vh]">
+                    <h2 class="font-fraunces text-3xl text-botanical mb-2">A NEW CHAPTER BEGINS, SARA.</h2>
+                    <p class="font-sans text-sm text-ink/80 mb-8 italic">"May this year be kinder, brighter, and full of beautiful surprises."</p>
+                    
+                    <div class="bg-white/50 backdrop-blur-md p-6 rounded-2xl shadow-paper max-w-sm mx-auto pointer-events-auto">
+                        <h3 class="font-handwriting text-3xl text-rose mb-1">Happy Birthday, Sara!</h3>
+                        <p class="font-sans text-xs font-semibold tracking-widest text-botanical mb-4">23 DECEMBER</p>
+                        <p class="font-sans text-xs text-ink/70 mb-6 border-b border-botanical/10 pb-4">Made with care by Affan Setiawan Thaib.</p>
+                        <p class="font-sans text-[0.7rem] text-ink italic leading-relaxed mb-6">"Some memories are made in moments. Some are kept in little things. This one was made just for you."</p>
+                        
+                        <div class="flex flex-col gap-2">
+                            <button onclick="closeFinale()" class="text-xs font-sans font-semibold bg-mist text-botanical py-2 rounded-lg hover:bg-sky/50 transition-colors">REVISIT THE GARDEN</button>
+                            <div class="flex gap-2">
+                                <button onclick="closeFinale(); openModal('modal-letter')" class="flex-1 text-[0.65rem] font-sans bg-white text-ink border border-mist py-2 rounded-lg hover:bg-mist/50 transition-colors">OPEN LETTER</button>
+                                <button onclick="closeFinale(); openModal('modal-donuts')" class="flex-1 text-[0.65rem] font-sans bg-white text-ink border border-mist py-2 rounded-lg hover:bg-mist/50 transition-colors">EXPLORE WISHES</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================= MODALS ================= -->
+
+        <!-- MODAL 1: BUNNY (Scrapbook) -->
+        <div id="modal-bunny" class="fixed inset-0 z-50 modal-glass flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500">
+            <div class="bg-ivory paper-texture w-[90%] max-w-md max-h-[85vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transform scale-95 transition-transform duration-500" id="bunny-content">
+                <!-- Header -->
+                <div class="p-6 pb-2 text-center relative z-10 shrink-0">
+                    <button onclick="closeModal('modal-bunny')" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-white/50 rounded-full text-ink hover:bg-rose hover:text-white transition-colors">✕</button>
+                    <div class="w-24 h-24 mx-auto bg-white rounded-full shadow-inner flex items-center justify-center mb-3 animate-float">
+                        <!-- Bunny detailed SVG -->
+                        <svg viewBox="0 0 100 100" width="70" height="70">
+                            <!-- Ears -->
+                            <path d="M40,50 C25,20 30,5 40,5 C50,5 45,30 40,50 Z" fill="#FFF9EF" stroke="#EFC4A9" stroke-width="2"/>
+                            <path d="M60,50 C75,20 70,5 60,5 C50,5 55,30 60,50 Z" fill="#FFF9EF" stroke="#EFC4A9" stroke-width="2"/>
+                            <!-- Inner Ears -->
+                            <path d="M40,45 C32,25 35,12 40,12 C45,12 42,30 40,45 Z" fill="#F1D89B"/>
+                            <path d="M60,45 C68,25 65,12 60,12 C55,12 58,30 60,45 Z" fill="#F1D89B"/>
+                            <!-- Head -->
+                            <circle cx="50" cy="55" r="25" fill="#FFF9EF" stroke="#EFC4A9" stroke-width="2"/>
+                            <!-- Eyes -->
+                            <circle cx="40" cy="50" r="3" fill="#28364A"/>
+                            <circle cx="60" cy="50" r="3" fill="#28364A"/>
+                            <!-- Nose/Mouth -->
+                            <path d="M48,55 Q50,57 52,55" fill="none" stroke="#DB9298" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M50,56 L50,60" fill="none" stroke="#DB9298" stroke-width="1.5"/>
+                            <path d="M45,60 Q50,62 55,60" fill="none" stroke="#DB9298" stroke-width="1.5"/>
+                            <!-- Cheeks -->
+                            <circle cx="35" cy="55" r="4" fill="#DB9298" opacity="0.3"/>
+                            <circle cx="65" cy="55" r="4" fill="#DB9298" opacity="0.3"/>
+                            <!-- Ribbon -->
+                            <path d="M50,75 L40,85 L45,75 L40,65 Z" fill="#83AED0"/>
+                            <path d="M50,75 L60,85 L55,75 L60,65 Z" fill="#83AED0"/>
+                            <circle cx="50" cy="75" r="3" fill="#244E73"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-fraunces text-xl text-botanical leading-tight">A LITTLE BUNNY,<br>A LOT OF MEMORIES.</h3>
+                    <p class="font-handwriting text-lg text-rose mt-2">"Some people become part of our story without even realizing how many little memories they leave behind."</p>
+                </div>
+                
+                <!-- Scrollable Content -->
+                <div class="overflow-y-auto hide-scroll p-6 pt-2 pb-8 relative z-10 font-sans text-sm text-ink/90 leading-relaxed text-justify flex-1">
+                    
+                    <!-- Scrapbook Timeline Line -->
+                    <div class="absolute left-8 top-4 bottom-8 w-[2px] bg-sage/30 border-l border-dashed border-sage/50 z-0"></div>
+
+                    <div class="relative z-10 pl-6 mb-6">
+                        <div class="absolute left-[-15px] top-1 w-3 h-3 bg-butter rounded-full border-2 border-ivory shadow-sm"></div>
+                        <p class="bg-white/60 p-3 rounded-r-xl rounded-bl-xl shadow-sm">Terima kasih karena sudah menjadi salah satu bagian menyenangkan dari perjalanan sejak SMP.</p>
+                    </div>
+
+                    <div class="relative z-10 pl-6 mb-6">
+                        <div class="absolute left-[-15px] top-1 w-3 h-3 bg-sky rounded-full border-2 border-ivory shadow-sm"></div>
+                        <p class="bg-white/60 p-3 rounded-r-xl rounded-bl-xl shadow-sm">Aku masih ingat pertemuan pertama kita di sebuah workshop tentang anti-bullying. Awalnya mungkin hanya pertemuan biasa, tetapi ternyata menjadi awal dari banyak cerita kecil yang masih kuingat sampai sekarang.</p>
+                    </div>
+
+                    <div class="relative z-10 pl-6 mb-6">
+                        <div class="absolute left-[-15px] top-1 w-3 h-3 bg-rose rounded-full border-2 border-ivory shadow-sm"></div>
+                        <div class="bg-white/60 p-3 rounded-r-xl rounded-bl-xl shadow-sm">
+                            <p class="mb-2">Ada cerita kita naik bentor bersama, pertemuan-pertemuan di Cafe Tana Teman, dan keramahanmu yang membuat orang mudah merasa nyaman.</p>
+                            <!-- Mini illustration slot -->
+                            <div class="w-full h-16 bg-mist/30 rounded flex items-center justify-center opacity-70">
+                                <span class="font-handwriting text-botanical/50">~ bentor rides & cafe talks ~</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 pl-6 mb-6">
+                        <div class="absolute left-[-15px] top-1 w-3 h-3 bg-botanical rounded-full border-2 border-ivory shadow-sm"></div>
+                        <p class="bg-white/60 p-3 rounded-r-xl rounded-bl-xl shadow-sm">Waktu itu, kita juga sama-sama mengemban tanggung jawab sebagai ketua OSIS. Kamu di SMP 6, sementara aku di SMP 1. Ada banyak hal tentang OSIS yang aku pelajari darimu. Terima kasih sudah pernah berbagi pengalaman, memberikan masukan, dan memperlihatkan banyak hal yang sebelumnya belum terlalu kupahami.</p>
+                    </div>
+
+                    <div class="relative z-10 pl-6 mb-6">
+                        <div class="absolute left-[-15px] top-1 w-3 h-3 bg-sage rounded-full border-2 border-ivory shadow-sm"></div>
+                        <p class="bg-white/60 p-3 rounded-r-xl rounded-bl-xl shadow-sm">Lucunya, perjalanan kita tidak berhenti di situ. Kita dipertemukan lagi dalam Forum Anak Lahilote dan Forum Genre Kota Gorontalo. Dari satu kegiatan ke kegiatan lain, dari satu forum ke forum berikutnya, ternyata ada cukup banyak cerita yang bisa kita kenang.</p>
+                    </div>
+                    
+                    <div class="relative z-10 pl-6 mb-4">
+                        <div class="absolute left-[-15px] top-1 w-3 h-3 bg-peach rounded-full border-2 border-ivory shadow-sm"></div>
+                        <p class="bg-botanical/5 p-4 rounded-r-xl rounded-bl-xl border border-botanical/10 italic text-botanical font-medium text-center">
+                            Terima kasih sudah menjadi Sara yang ramah, menyenangkan, dan punya tempat tersendiri dalam perjalanan pertemanan ini. Semoga hal-hal baik selalu menemukan jalan untuk datang kepadamu.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-white/40 backdrop-blur-md border-t border-mist shrink-0">
+                    <button onclick="closeModal('modal-bunny')" class="w-full bg-ink text-white font-sans text-xs font-semibold py-3 rounded-xl hover:bg-botanical transition-colors">BACK TO THE GIFT</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL 2: THE LETTER -->
+        <div id="modal-letter" class="fixed inset-0 z-50 modal-glass flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500">
+            <div class="w-[92%] max-w-lg h-[90vh] bg-ivory paper-texture shadow-2xl flex flex-col relative overflow-hidden transform translate-y-8 transition-transform duration-700 delay-100 rounded-sm" id="letter-content">
+                
+                <!-- Paper lined pattern -->
+                <div class="absolute inset-0 pointer-events-none opacity-20" style="background-image: repeating-linear-gradient(transparent, transparent 27px, #83AED0 27px, #83AED0 28px); background-position: 0 40px;"></div>
+                
+                <!-- Top Header -->
+                <div class="px-6 pt-6 pb-2 relative z-10 flex justify-between items-center shrink-0 bg-gradient-to-b from-ivory via-ivory to-transparent">
+                    <p class="font-sans text-[0.6rem] font-bold tracking-[0.2em] text-sage uppercase">A Letter, Just For You.</p>
+                    <button onclick="closeModal('modal-letter')" class="text-ink/50 hover:text-rose p-2">✕</button>
+                </div>
+
+                <!-- Letter Body -->
+                <div class="overflow-y-auto hide-scroll px-8 pb-12 pt-4 relative z-10 font-sans text-[0.85rem] text-ink/90 leading-loose flex-1" id="letter-scroll-area">
+                    <p class="font-handwriting text-2xl text-botanical mb-4">Dear Sara,</p>
+                    <p class="font-fraunces text-xl text-rose mb-4 italic">Happy Birthday!</p>
+                    
+                    <p class="mb-4">Selamat bertambah usia, Sara Anjeli P. Firmansyah.</p>
+                    
+                    <p class="mb-4">Hari ini mungkin terlihat seperti satu tanggal biasa bagi banyak orang, tetapi semoga selalu menjadi pengingat bahwa ada banyak hal baik yang masih menunggumu di depan sana.</p>
+                    
+                    <p class="mb-4">Aku berharap, di usia yang baru ini, kamu semakin bertumbuh menjadi seseorang yang bukan hanya hebat dalam apa yang dikerjakan, tetapi juga tetap bahagia dalam setiap proses yang dijalani.</p>
+                    
+                    <p class="mb-4">Terima kasih untuk segala cerita sejak masa SMP. Dari pertemuan pertama di workshop anti-bullying, pengalaman naik bentor, waktu-waktu di Tana Teman, cerita tentang OSIS, sampai kesempatan dipertemukan kembali dalam Forum Anak Lahilote dan Forum Genre Kota Gorontalo.</p>
+                    
+                    <p class="mb-4">Mungkin tidak semua momen terlihat besar ketika dijalani. Namun, justru beberapa hal sederhana itulah yang sering kali paling menyenangkan untuk dikenang.</p>
+                    
+                    <p class="mb-4">Aku tahu kamu punya banyak mimpi dan hal-hal yang sedang diperjuangkan.</p>
+                    
+                    <p class="mb-4 font-medium text-botanical">Semoga langkahmu selalu dimudahkan. Semoga kesempatan-kesempatan baik datang pada waktu yang tepat. Semoga kamu dipertemukan dengan orang-orang yang tulus, lingkungan yang mendukung, dan pengalaman yang membuatmu semakin berkembang.</p>
+                    
+                    <p class="mb-4">Jangan lupa menikmati prosesnya. Tidak semua hal harus selesai hari ini. Tidak semua pencapaian harus datang dengan terburu-buru. Ada kalanya kamu cukup berjalan dengan konsisten, belajar dari setiap pengalaman, dan memberikan ruang bagi dirimu sendiri untuk beristirahat.</p>
+                    
+                    <p class="mb-4">Tetaplah menjadi Sara yang ramah, berani mencoba, dan tidak berhenti belajar. Semoga banyak pintu baik terbuka untukmu tahun ini.</p>
+                    
+                    <p class="mb-6">Once again, happy birthday! Terima kasih sudah menjadi salah satu teman seperjuangan yang menyenangkan untuk dikenang.</p>
+                    
+                    <div class="mt-8 text-right">
+                        <p class="font-sans text-xs italic mb-2">With warmest wishes,</p>
+                        <!-- SVG Handwriting Signature -->
+                        <svg viewBox="0 0 200 60" class="w-32 h-10 ml-auto mr-4 mb-2 overflow-visible">
+                            <path class="path-draw" d="M10,40 C20,10 30,10 40,40 C50,20 60,30 55,50 C70,30 80,40 90,40 C100,20 110,10 120,40 C130,30 140,20 150,40 C160,20 170,20 180,40" fill="none" stroke="#28364A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <p class="font-sans font-bold text-xs">Affan Setiawan Thaib</p>
+                    </div>
+
+                    <div class="mt-12 p-4 border border-sage/30 rounded-lg bg-white/30 text-xs italic text-ink/70">
+                        <strong class="font-handwriting text-lg text-rose block mb-1">P.S.</strong>
+                        Katanya aku suka wacana. Jadi, anggap saja website ini sebagai bukti bahwa setidaknya satu wacana berhasil dieksekusi sampai selesai.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL 3: DONUTS (12 Wishes) -->
+        <div id="modal-donuts" class="fixed inset-0 z-50 bg-botanical/90 flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500 p-4">
+            
+            <div class="w-full max-w-sm mb-4 flex justify-between items-end text-ivory">
+                <div>
+                    <h3 class="font-fraunces text-xl">12 LITTLE WISHES</h3>
+                    <p class="font-sans text-[0.6rem] tracking-widest uppercase opacity-70">For your new chapter</p>
+                </div>
+                <div class="text-right">
+                    <p class="font-sans text-xs bg-white/20 px-3 py-1 rounded-full"><span id="wish-counter">0</span> / 12</p>
+                </div>
+            </div>
+
+            <!-- J.CO Inspired Box Layout -->
+            <div class="w-full max-w-sm bg-ivory rounded-xl shadow-2xl relative p-4 pb-6 transform scale-95 transition-transform duration-500" id="donuts-box">
+                <!-- Box Branding -->
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-ink text-white font-sans font-bold text-[0.55rem] tracking-[0.2em] px-4 py-1 rounded shadow-md z-10">
+                    SPECIAL DELIVERY
+                </div>
+                
+                <!-- The Grid (3x4) -->
+                <div class="grid grid-cols-3 gap-3 relative z-0 mt-4" id="donut-grid">
+                    <!-- Donuts generated via JS -->
+                </div>
+
+                <button onclick="closeModal('modal-donuts')" class="mt-6 w-full py-2 bg-ink/10 text-ink font-sans text-xs font-semibold rounded-lg hover:bg-ink/20 transition-colors">Close Box</button>
+            </div>
+        </div>
+
+        <!-- DONUT DETAIL SUB-MODAL -->
+        <div id="modal-donut-detail" class="fixed inset-0 z-[60] bg-ink/80 backdrop-blur-md flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+            <div class="bg-ivory w-[85%] max-w-sm rounded-2xl p-6 shadow-2xl transform scale-90 transition-transform duration-300 text-center relative" id="donut-detail-content">
+                <div class="absolute -top-12 left-1/2 -translate-x-1/2 w-24 h-24 drop-shadow-2xl" id="detail-donut-visual">
+                    <!-- Donut SVG cloned here -->
+                </div>
+                
+                <div class="mt-10">
+                    <p class="font-sans text-[0.6rem] font-bold text-mist bg-botanical inline-block px-3 py-1 rounded-full mb-3 tracking-widest" id="detail-donut-num">WISH 01</p>
+                    <h4 class="font-fraunces text-xl text-ink mb-4" id="detail-donut-title">Title</h4>
+                    <p class="font-sans text-sm text-ink/80 leading-relaxed italic" id="detail-donut-text">Text</p>
+                </div>
+                
+                <button onclick="closeDonutDetail()" class="mt-8 w-full bg-rose text-white font-sans text-xs font-semibold py-3 rounded-xl hover:bg-rose/80 transition-colors">Wrap it back</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MAIN LOGIC SCRIPT -->
+    <script>
+        // DOM Elements
+        const scene1 = document.getElementById('scene-01');
+        const scene2 = document.getElementById('scene-02');
+        const sceneGarden = document.getElementById('scene-garden');
+        
+        // --- DATA: 12 WISHES ---
+        const wishesData = [
+            { title: "DUTA SMA 2027", text: "Semoga kamu diberi kesempatan untuk menjadi bagian dari Duta SMA 2027. Semoga prosesnya dipenuhi kemudahan, pengalaman berharga, dan orang-orang yang bisa melihat potensi terbaik dalam dirimu. Semoga kamu mendapat ruang untuk berkembang dan membawa hal-hal baik bagi lingkungan sekitarmu.", theme: { base: '#F1D89B', glaze: '#DB9298', detail: 'sprinkles' } },
+            { title: "PARLEMEN REMAJA 2027", text: "Semoga jalanmu menuju Parlemen Remaja 2027 dibukakan dengan kesempatan yang baik. Semoga ide-ide yang kamu punya mendapatkan ruang untuk disampaikan, suaramu didengar, dan kepedulianmu terhadap sekitar bisa membawa perubahan yang berarti.", theme: { base: '#EFC4A9', glaze: '#244E73', detail: 'drizzle' } },
+            { title: "GOOD HEALTH", text: "Semoga kamu selalu diberikan kesehatan, kekuatan, dan energi yang cukup untuk menjalani semua hal yang sedang kamu perjuangkan. Jangan lupa menjaga diri di tengah banyaknya kesibukan.", theme: { base: '#F1D89B', glaze: '#9DB49B', detail: 'plain' } },
+            { title: "YOUR BIG DREAMS", text: "Semoga mimpi-mimpi yang selama ini kamu simpan perlahan menemukan jalannya. Tidak perlu semuanya terwujud sekaligus. Semoga setiap langkah kecil membawamu lebih dekat pada apa yang kamu harapkan.", theme: { base: '#EFC4A9', glaze: '#FFF9EF', detail: 'almond' } },
+            { title: "A KIND HEART", text: "Semoga hatimu selalu dipenuhi ketenangan. Tetaplah baik kepada orang lain tanpa lupa memberikan kebaikan yang sama kepada dirimu sendiri.", theme: { base: '#F1D89B', glaze: '#DB9298', detail: 'sugar' } },
+            { title: "BEAUTIFUL OPPORTUNITIES", text: "Semoga kamu dipertemukan dengan kesempatan-kesempatan yang tidak pernah kamu bayangkan sebelumnya. Semoga ada banyak pintu baik yang terbuka tepat ketika kamu membutuhkannya.", theme: { base: '#EFC4A9', glaze: '#83AED0', detail: 'sprinkles' } },
+            { title: "GREAT LEADERSHIP", text: "Semoga kamu terus tumbuh menjadi seseorang yang mampu memimpin dengan empati, berpikir dengan bijak, dan mengambil keputusan dengan penuh tanggung jawab.", theme: { base: '#F1D89B', glaze: '#28364A', detail: 'drizzle' } },
+            { title: "THE RIGHT PEOPLE", text: "Semoga kamu selalu dikelilingi orang-orang yang tulus. Orang-orang yang mendukung pertumbuhanmu, menghargai keberadaanmu, dan ikut bahagia ketika kamu berhasil.", theme: { base: '#EFC4A9', glaze: '#EFC4A9', detail: 'sugar' } },
+            { title: "BRAVE STEPS", text: "Semoga keberanian selalu menyertaimu untuk mencoba hal-hal baru, keluar dari zona nyaman, dan mengambil kesempatan yang memang layak kamu perjuangkan.", theme: { base: '#F1D89B', glaze: '#9DB49B', detail: 'almond' } },
+            { title: "HAPPY LITTLE MOMENTS", text: "Semoga ada banyak alasan sederhana untuk tersenyum tahun ini. Semoga hari-harimu tidak hanya diisi pencapaian, tetapi juga momen kecil yang membuatmu benar-benar bahagia.", theme: { base: '#EFC4A9', glaze: '#FFF9EF', detail: 'sprinkles' } },
+            { title: "FAMILY AND PEACE", text: "Semoga keluargamu selalu diberikan kesehatan, kebahagiaan, perlindungan, dan keberkahan. Semoga rumah selalu menjadi tempat yang nyaman untuk kembali.", theme: { base: '#F1D89B', glaze: '#83AED0', detail: 'plain' } },
+            { title: "YOUR NEXT CHAPTER", text: "Untuk semua hal baik yang belum datang, semoga kamu selalu diberi kesiapan untuk menerimanya. Untuk hal-hal yang belum berhasil, semoga kamu diberi kekuatan untuk belajar dan mencoba kembali. Your next chapter deserves beautiful things.", theme: { base: '#EFC4A9', glaze: '#DB9298', detail: 'drizzle' } }
+        ];
+
+        let openedWishes = new Set();
+        let finaleTriggered = false;
+
+        // --- HELPER: GENERATE DONUT SVG ---
+        function getDonutSVG(theme, index) {
+            const idSuffix = `d${index}`;
+            let details = '';
+            
+            if (theme.detail === 'sprinkles') {
+                details = `
+                    <rect x="30" y="20" width="6" height="2" rx="1" fill="#FFF" transform="rotate(45 30 20)"/>
+                    <rect x="60" y="30" width="6" height="2" rx="1" fill="#FFF" transform="rotate(-30 60 30)"/>
+                    <rect x="40" y="70" width="6" height="2" rx="1" fill="#FFF" transform="rotate(15 40 70)"/>
+                    <rect x="70" y="55" width="6" height="2" rx="1" fill="#FFF" transform="rotate(80 70 55)"/>
+                    <rect x="25" y="50" width="6" height="2" rx="1" fill="#FFF" transform="rotate(-60 25 50)"/>
+                `;
+            } else if (theme.detail === 'drizzle') {
+                details = `<path d="M 20 40 Q 30 20 40 50 T 60 30 T 80 60" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" opacity="0.6"/>`;
+            } else if (theme.detail === 'almond') {
+                details = `
+                    <ellipse cx="35" cy="25" rx="3" ry="1.5" fill="#C19A6B" transform="rotate(30 35 25)"/>
+                    <ellipse cx="65" cy="35" rx="3" ry="1.5" fill="#C19A6B" transform="rotate(-40 65 35)"/>
+                    <ellipse cx="45" cy="75" rx="3" ry="1.5" fill="#C19A6B" transform="rotate(10 45 75)"/>
+                    <ellipse cx="75" cy="60" rx="3" ry="1.5" fill="#C19A6B" transform="rotate(70 75 60)"/>
+                `;
+            } else if (theme.detail === 'sugar') {
+                details = `<circle cx="50" cy="50" r="35" fill="none" stroke="#FFF" stroke-width="4" stroke-dasharray="2 6" opacity="0.8"/>`;
+            }
+
+            return `
+                <svg viewBox="0 0 100 100" width="100%" height="100%" class="drop-shadow-md">
+                    <defs>
+                        <filter id="shadow${idSuffix}">
+                            <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.2"/>
+                        </filter>
+                    </defs>
+                    <!-- Base -->
+                    <circle cx="50" cy="50" r="40" fill="${theme.base}" filter="url(#shadow${idSuffix})"/>
+                    <!-- Hole -->
+                    <circle cx="50" cy="50" r="15" fill="#FFF9EF" filter="url(#shadow${idSuffix})"/>
+                    <!-- Glaze -->
+                    <path d="M50,12 C72,12 88,28 88,50 C88,72 70,88 50,88 C30,88 12,70 12,50 C12,28 28,12 50,12 Z" fill="${theme.glaze}"/>
+                    <circle cx="50" cy="50" r="17" fill="#FFF9EF"/>
+                    <!-- Details -->
+                    ${details}
+                    <!-- Highlight -->
+                    <path d="M 25 35 A 30 30 0 0 1 45 15" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                </svg>
+            `;
+        }
+
+        // Initialize Donuts
+        const donutGrid = document.getElementById('donut-grid');
+        wishesData.forEach((wish, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'aspect-square w-full relative group transition-transform duration-300 hover:scale-110 hover:-translate-y-2';
+            btn.innerHTML = `
+                <div class="absolute inset-0 bg-ink/10 rounded-full blur-md opacity-0 group-hover:opacity-100 transition-opacity translate-y-2"></div>
+                ${getDonutSVG(wish.theme, i)}
+                <div id="donut-check-${i}" class="absolute -top-1 -right-1 bg-botanical text-white rounded-full w-5 h-5 flex items-center justify-center text-[0.5rem] opacity-0 transition-opacity z-10 border border-ivory">✓</div>
+            `;
+            btn.onclick = () => openDonutDetail(i);
+            donutGrid.appendChild(btn);
+        });
+
+        // --- INTERACTION: TICKET TEAR ---
+        const line = document.getElementById('perforation-line');
+        const knob = document.getElementById('drag-knob');
+        const ticketLeft = document.getElementById('ticket-left');
+        const ticketRight = document.getElementById('ticket-right');
+        const instr = document.getElementById('tear-instruction');
+        const container = document.getElementById('ticket-container');
+        
+        let isDragging = false;
+        let startY = 0;
+        let currentY = 0;
+        let maxDrag = 0;
+
+        line.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            startY = e.clientY;
+            maxDrag = line.offsetHeight - knob.offsetHeight;
+            line.setPointerCapture(e.pointerId);
+            knob.classList.add('scale-110', 'bg-botanical');
+        });
+
+        line.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            let deltaY = e.clientY - startY;
+            currentY = Math.max(0, Math.min(deltaY, maxDrag));
+            knob.style.transform = `translate(-50%, ${currentY}px)`;
+            
+            // Visual feedback based on progress
+            let progress = currentY / maxDrag;
+            if(progress > 0.8) {
+                executeTear();
+            }
+        });
+
+        line.addEventListener('pointerup', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            knob.classList.remove('scale-110', 'bg-botanical');
+            if (currentY < maxDrag * 0.8) {
+                // reset
+                currentY = 0;
+                knob.style.transform = `translate(-50%, 0)`;
+                knob.style.transition = 'transform 0.3s ease';
+                setTimeout(() => knob.style.transition = '', 300);
+            }
+        });
+
+        document.getElementById('btn-fallback-tear').addEventListener('click', executeTear);
+
+        function executeTear() {
+            isDragging = false;
+            line.style.display = 'none';
+            instr.style.display = 'none';
+            document.getElementById('btn-fallback-tear').style.display = 'none';
+            
+            ticketLeft.classList.add('ticket-tear-left');
+            ticketRight.classList.add('ticket-tear-right');
+
+            // Flash effect
+            const flash = document.createElement('div');
+            flash.className = 'absolute inset-0 bg-white z-0 rounded-lg animate-ping opacity-50';
+            container.appendChild(flash);
+
+            setTimeout(() => {
+                scene1.classList.add('opacity-0', 'pointer-events-none');
+                showSignature();
+            }, 800);
+        }
+
+        // --- SCENE SEQUENCES ---
+        function showSignature() {
+            scene2.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                document.getElementById('signature-card').classList.remove('opacity-0', 'scale-95');
+                document.getElementById('signature-card').classList.add('opacity-100', 'scale-100');
+            }, 100);
+        }
+
+        document.getElementById('btn-enter-garden').addEventListener('click', () => {
+            scene2.classList.add('opacity-0');
+            sceneGarden.classList.remove('opacity-0', 'pointer-events-none');
+            
+            setTimeout(() => {
+                // Start walking animation
+                const char = document.getElementById('character-container');
+                char.classList.add('animate-walk');
+                
+                // Show dialog after walking
+                setTimeout(() => {
+                    document.getElementById('dialog-bubble').classList.remove('opacity-0', 'translate-y-2');
+                    
+                    // Show tap instruction after short delay
+                    setTimeout(() => {
+                         document.getElementById('dialog-text').innerHTML = "Do you want to see what's inside?<br><span class='text-[0.6rem] font-bold text-rose animate-pulse uppercase tracking-wider block mt-2'>TAP THE GIFT</span>";
+                    }, 2000);
+                }, 5000);
+            }, 500);
+        });
+
+        // --- INTERACTION: GIFT UNBOXING ---
+        let giftOpened = false;
+        document.getElementById('the-gift').addEventListener('click', function() {
+            if(giftOpened) return;
+            giftOpened = true;
+
+            // Hide dialog
+            document.getElementById('dialog-bubble').classList.add('opacity-0');
+
+            // Animate box lid
+            document.getElementById('gift-lid').style.transform = 'translateY(-30px) rotate(-15deg)';
+            document.getElementById('gift-lid-ribbon').style.transform = 'translateY(-30px) rotate(-15deg)';
+            document.getElementById('gift-bow').style.transform = 'translateY(-40px) scale(1.2) rotate(10deg)';
+            document.getElementById('gift-glow').classList.remove('opacity-0');
+            document.getElementById('gift-glow').classList.add('opacity-100');
+
+            // Shrink character slightly to focus on menu
+            this.parentElement.style.transform = 'scale(0.9) translateY(20px)';
+            this.parentElement.style.transition = 'transform 1s ease';
+
+            // Show unboxing menu
+            setTimeout(() => {
+                const menu = document.getElementById('unboxing-menu');
+                menu.classList.remove('opacity-0', 'pointer-events-none');
+                menu.classList.add('translate-y-0');
+            }, 800);
+        });
+
+        // --- MODAL MANAGEMENT ---
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            
+            // Specific inner animations
+            if(id === 'modal-bunny') {
+                const content = document.getElementById('bunny-content');
+                setTimeout(() => content.classList.replace('scale-95', 'scale-100'), 50);
+            }
+            if(id === 'modal-letter') {
+                const content = document.getElementById('letter-content');
+                // Restart path animation
+                const path = content.querySelector('.path-draw');
+                path.style.animation = 'none';
+                path.offsetHeight; /* trigger reflow */
+                path.style.animation = null; 
+                setTimeout(() => content.classList.replace('translate-y-8', 'translate-y-0'), 50);
+            }
+            if(id === 'modal-donuts') {
+                const content = document.getElementById('donuts-box');
+                setTimeout(() => content.classList.replace('scale-95', 'scale-100'), 50);
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            
+            if(id === 'modal-bunny') {
+                document.getElementById('bunny-content').classList.replace('scale-100', 'scale-95');
+            }
+            if(id === 'modal-letter') {
+                document.getElementById('letter-content').classList.replace('translate-y-0', 'translate-y-8');
+            }
+            if(id === 'modal-donuts') {
+                document.getElementById('donuts-box').classList.replace('scale-100', 'scale-95');
+                // Check if all wishes opened to trigger finale
+                if (openedWishes.size === 12 && !finaleTriggered) {
+                    setTimeout(triggerFinale, 500);
+                }
+            }
+
+            setTimeout(() => {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+            }, 300); // Wait for inner transforms
+        }
+
+        // --- DONUT DETAIL LOGIC ---
+        let currentDonutIndex = null;
+        function openDonutDetail(index) {
+            currentDonutIndex = index;
+            const wish = wishesData[index];
+            const detailModal = document.getElementById('modal-donut-detail');
+            const content = document.getElementById('donut-detail-content');
+            
+            // Populate
+            document.getElementById('detail-donut-num').innerText = `WISH ${String(index + 1).padStart(2, '0')}`;
+            document.getElementById('detail-donut-title').innerText = wish.title;
+            document.getElementById('detail-donut-text').innerText = `"${wish.text}"`;
+            document.getElementById('detail-donut-visual').innerHTML = getDonutSVG(wish.theme, 'detail');
+
+            // Show
+            detailModal.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => content.classList.replace('scale-90', 'scale-100'), 50);
+
+            // Update Progress
+            if(!openedWishes.has(index)) {
+                openedWishes.add(index);
+                document.getElementById('wish-counter').innerText = openedWishes.size;
+                document.getElementById(`donut-check-${index}`).classList.remove('opacity-0');
+            }
+        }
+
+        function closeDonutDetail() {
+            const detailModal = document.getElementById('modal-donut-detail');
+            const content = document.getElementById('donut-detail-content');
+            
+            content.classList.replace('scale-100', 'scale-90');
+            setTimeout(() => {
+                detailModal.classList.add('opacity-0', 'pointer-events-none');
+            }, 300);
+        }
+
+        // --- FINALE SEQUENCE ---
+        function triggerFinale() {
+            finaleTriggered = true;
+            
+            // Hide main UI
+            document.getElementById('unboxing-menu').classList.add('opacity-0', 'pointer-events-none');
+            document.getElementById('character-container').style.transform = 'scale(0.8) translateY(100px)';
+            document.getElementById('character-container').style.opacity = '0.5';
+
+            const finaleContainer = document.getElementById('finale-container');
+            finaleContainer.classList.remove('opacity-0', 'pointer-events-none');
+
+            // Generate 12 blooming flowers SVG
+            const flowerBox = document.getElementById('finale-flowers');
+            let flowersHTML = '';
+            for(let i=0; i<12; i++) {
+                const x = 10 + Math.random() * 80; // %
+                const y = 20 + Math.random() * 60; // %
+                const delay = Math.random() * 2;
+                const scale = 0.5 + Math.random() * 0.8;
+                
+                flowersHTML += `
+                    <div class="absolute bloom-anim" style="left: ${x}%; top: ${y}%; animation-delay: ${delay}s; transform: scale(0); opacity:0">
+                        <svg viewBox="0 0 50 50" width="${40 * scale}" height="${40 * scale}">
+                            <path d="M25,25 Q35,5 25,5 Q15,5 25,25 Z" fill="#F1D89B" transform="rotate(0 25 25)"/>
+                            <path d="M25,25 Q35,5 25,5 Q15,5 25,25 Z" fill="#EFC4A9" transform="rotate(72 25 25)"/>
+                            <path d="M25,25 Q35,5 25,5 Q15,5 25,25 Z" fill="#DB9298" transform="rotate(144 25 25)"/>
+                            <path d="M25,25 Q35,5 25,5 Q15,5 25,25 Z" fill="#F1D89B" transform="rotate(216 25 25)"/>
+                            <path d="M25,25 Q35,5 25,5 Q15,5 25,25 Z" fill="#EFC4A9" transform="rotate(288 25 25)"/>
+                            <circle cx="25" cy="25" r="5" fill="#244E73"/>
+                        </svg>
+                    </div>
+                `;
+            }
+            flowerBox.innerHTML = flowersHTML;
+        }
+
+        function closeFinale() {
+            document.getElementById('finale-container').classList.add('opacity-0', 'pointer-events-none');
+            // Restore UI
+            document.getElementById('unboxing-menu').classList.remove('opacity-0', 'pointer-events-none');
+            document.getElementById('character-container').style.transform = 'scale(0.9) translateY(20px)';
+            document.getElementById('character-container').style.opacity = '1';
+        }
+
+        // --- AMBIENT PARTICLES INIT ---
+        window.onload = () => {
+            const dust = document.getElementById('dust-particles');
+            for(let i=0; i<30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'absolute bg-white rounded-full animate-float opacity-30';
+                particle.style.width = Math.random() * 3 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDuration = (3 + Math.random() * 5) + 's';
+                particle.style.animationDelay = (Math.random() * 2) + 's';
+                dust.appendChild(particle);
+            }
+        };
+
+    </script>
+</body>
+</html>
